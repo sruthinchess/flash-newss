@@ -12,7 +12,7 @@ const IS_GITHUB_PAGES = process.env.GITHUB_PAGES_EXPORT === '1';
 const SITE_URL = (
   process.env.SITE_URL ||
   process.env.CLOUDFLARE_SITE_URL ||
-  (IS_GITHUB_PAGES ? 'https://flash-newss.github.io' : 'https://flash-newss.pages.dev')
+  (IS_GITHUB_PAGES ? 'https://flash-newss.github.io' : 'https://flash-newss.sandya-designs.workers.dev')
 ).replace(/\/+$/, '');
 
 const FILES_TO_MAKE_STATIC = [

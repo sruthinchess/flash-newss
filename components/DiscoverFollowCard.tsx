@@ -12,7 +12,7 @@ interface DiscoverFollowCardProps {
 }
 
 const FEED_URL = `${(
-  process.env.NEXT_PUBLIC_APP_URL || 'https://flash-newss.github.io'
+  process.env.NEXT_PUBLIC_APP_URL || 'https://flash-newss.sandya-designs.workers.dev'
 ).replace(/\/+$/, '')}/feed.xml`;
 
 export function DiscoverFollowCard({

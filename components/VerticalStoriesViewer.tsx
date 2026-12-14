@@ -37,7 +37,7 @@ export interface VerticalStoryItem {
 export function VerticalStoriesViewer({
   stories,
   initialStartSlug,
-  siteUrl = 'https://flash-newss.github.io',
+  siteUrl = 'https://flash-newss.sandya-designs.workers.dev',
 }: {
   stories: VerticalStoryItem[];
   initialStartSlug?: string;

@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:github-pages": "node scripts/build-github-pages.mjs",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "test": "npx --yes tsx --test lib/*.test.ts",
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean"

@@ -4,14 +4,44 @@ import { GOOGLE_NEWS_MAX_AGE_MS, validateSitemapXml } from '../lib/discover';
 
 const OUT_DIR = path.join(process.cwd(), 'out');
 const SITE_URL = (
-  process.env.CLOUDFLARE_SITE_URL || 'https://flash-newss.pages.dev'
+  process.env.SITE_URL ||
+  process.env.CLOUDFLARE_SITE_URL ||
+  'https://flash-newss.github.io'
 ).replace(/\/+$/, '');
 
 if (!fs.existsSync(path.join(OUT_DIR, '404.html'))) {
   throw new Error(
-    'Missing out/404.html (required to prevent Cloudflare Pages SPA fallback on missing .xml routes)'
+    'Missing out/404.html (required to prevent static SPA fallback on missing .xml routes)'
   );
 }
+
+if (!fs.existsSync(path.join(OUT_DIR, '.nojekyll'))) {
+  throw new Error('Missing out/.nojekyll (required for GitHub Pages to serve /_next/ assets)');
+}
+
+function checkDirectoryCollisions(dir: string): void {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const subdirs = new Set(entries.filter((e) => e.isDirectory()).map((e) => e.name));
+  for (const entry of entries) {
+    if (
+      entry.isFile() &&
+      entry.name.endsWith('.html') &&
+      entry.name !== 'index.html' &&
+      entry.name !== '404.html'
+    ) {
+      const base = entry.name.slice(0, -'.html'.length);
+      if (subdirs.has(base) && !fs.existsSync(path.join(dir, base, 'index.html'))) {
+        throw new Error(
+          `Route collision without index.html in ${dir}: ${entry.name} conflicts with ${base}/`
+        );
+      }
+    } else if (entry.isDirectory()) {
+      checkDirectoryCollisions(path.join(dir, entry.name));
+    }
+  }
+}
+
+checkDirectoryCollisions(OUT_DIR);
 
 const baseXmlFiles = [
   'sitemap.xml',
@@ -72,6 +102,7 @@ for (const file of xmlFiles) {
 const mainXml = fs.readFileSync(path.join(OUT_DIR, 'sitemap.xml'), 'utf8');
 const locs = [...mainXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
+let firstArticleHtml = '';
 for (const loc of locs) {
   if (!loc.startsWith(SITE_URL)) {
     throw new Error(`Unexpected host in sitemap.xml: ${loc}`);
@@ -86,6 +117,9 @@ for (const loc of locs) {
     throw new Error(`Broken URL in sitemap.xml (missing exported HTML file): ${loc}`);
   }
   const html = fs.readFileSync(htmlPath, 'utf8');
+  if (!firstArticleHtml && rel.startsWith('article/')) {
+    firstArticleHtml = html;
+  }
   if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html)) {
     throw new Error(`noindex page included in sitemap.xml: ${loc}`);
   }
@@ -97,8 +131,21 @@ for (const loc of locs) {
   }
 }
 
+for (const sampleHtml of [fs.readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8'), firstArticleHtml].filter(Boolean)) {
+  const assetMatches = [
+    ...sampleHtml.matchAll(/(?:href|src)=["'](\/(?:_next\/static|images)\/[^"'?#]+)["']/g),
+  ].map((m) => m[1]);
+  for (const assetPath of assetMatches) {
+    const decodedPath = decodeURIComponent(assetPath).replace(/^\/+/, '');
+    const diskPath = path.join(OUT_DIR, decodedPath);
+    if (!fs.existsSync(diskPath)) {
+      throw new Error(`Missing referenced static asset in out/: ${assetPath}`);
+    }
+  }
+}
+
 console.log(
-  `[urls-ok] Verified all ${locs.length} sitemap.xml URLs exist on disk with valid canonicals and indexable robots meta`
+  `[urls-ok] Verified all ${locs.length} sitemap.xml URLs exist on disk with valid canonicals, indexable robots meta, and valid static assets`
 );
 
 const robotsTxt = fs.readFileSync(path.join(OUT_DIR, 'robots.txt'), 'utf8');

@@ -48,7 +48,7 @@ export async function submitUrlsToIndexNow(
   try {
     host = new URL(siteUrl).host;
   } catch {
-    host = 'flash-newss.pages.dev';
+    host = 'flash-newss.github.io';
   }
 
   const normalizedUrls = Array.from(

@@ -156,7 +156,7 @@ const nextConfig: NextConfig = {
     ];
   },
   output:
-    process.env.CLOUDFLARE_EXPORT === '1'
+    process.env.STATIC_EXPORT === '1' || process.env.CLOUDFLARE_EXPORT === '1'
       ? 'export'
       : process.env.VERCEL
         ? undefined

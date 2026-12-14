@@ -42,9 +42,10 @@ export function toArticleCardSummary(article: Article): ArticleCardSummary {
 
 export function getSiteUrl(): string {
   const raw =
+    process.env.SITE_URL ||
     process.env.APP_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
-    'https://flash-newss.pages.dev';
+    'https://flash-newss.github.io';
   return raw.replace(/\/+$/, '');
 }
 

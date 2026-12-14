@@ -8,8 +8,11 @@ const API_DIR = path.join(APP_DIR, 'api');
 const API_STASH = path.join(ROOT, '.cf-stash-api');
 const NEXT_CACHE = path.join(ROOT, '.next');
 const OUT_DIR = path.join(ROOT, 'out');
+const IS_GITHUB_PAGES = process.env.GITHUB_PAGES_EXPORT === '1';
 const SITE_URL = (
-  process.env.CLOUDFLARE_SITE_URL || 'https://flash-newss.pages.dev'
+  process.env.SITE_URL ||
+  process.env.CLOUDFLARE_SITE_URL ||
+  (IS_GITHUB_PAGES ? 'https://flash-newss.github.io' : 'https://flash-newss.pages.dev')
 ).replace(/\/+$/, '');
 
 const FILES_TO_MAKE_STATIC = [
@@ -127,8 +130,10 @@ try {
     env: {
       ...process.env,
       NODE_ENV: 'production',
+      STATIC_EXPORT: '1',
       CLOUDFLARE_EXPORT: '1',
       NEXT_PUBLIC_STATIC_EXPORT: '1',
+      SITE_URL,
       APP_URL: SITE_URL,
       NEXT_PUBLIC_APP_URL: SITE_URL,
     },
@@ -361,6 +366,7 @@ fs.writeFileSync(path.join(outApi, 'indexing'), JSON.stringify({
     stdio: 'inherit',
     env: {
       ...process.env,
+      SITE_URL,
       APP_URL: SITE_URL,
       NEXT_PUBLIC_APP_URL: SITE_URL,
     },
@@ -402,6 +408,7 @@ fs.writeFileSync(path.join(outDir, '.extra-shards.json'), JSON.stringify(created
     stdio: 'inherit',
     env: {
       ...process.env,
+      SITE_URL,
       APP_URL: SITE_URL,
       NEXT_PUBLIC_APP_URL: SITE_URL,
     },
@@ -566,13 +573,41 @@ ${allXmlFiles
 `;
 fs.writeFileSync(path.join(OUT_DIR, '_headers'), cfHeaders, 'utf8');
 
-// Pre-deployment XML sitemap, URL target, and robots.txt validation gate
-console.log('[cloudflare-build] Validating all generated XML sitemaps, URLs, 404.html, and robots.txt...');
+// Write .nojekyll and resolve <dir>.html + <dir>/ collisions for GitHub Pages and static servers
+fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '', 'utf8');
+
+function fixHtmlDirectoryCollisions(dir) {
+  let fixed = 0;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const subdirs = new Set(entries.filter((e) => e.isDirectory()).map((e) => e.name));
+  for (const entry of entries) {
+    if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== 'index.html' && entry.name !== '404.html') {
+      const base = entry.name.slice(0, -'.html'.length);
+      if (subdirs.has(base)) {
+        const indexTarget = path.join(dir, base, 'index.html');
+        if (!fs.existsSync(indexTarget)) {
+          fs.copyFileSync(path.join(dir, entry.name), indexTarget);
+          fixed += 1;
+        }
+      }
+    } else if (entry.isDirectory()) {
+      fixed += fixHtmlDirectoryCollisions(path.join(dir, entry.name));
+    }
+  }
+  return fixed;
+}
+
+const fixedCollisions = fixHtmlDirectoryCollisions(OUT_DIR);
+console.log(`[static-build] Resolved ${fixedCollisions} HTML/directory route collision(s) and wrote .nojekyll`);
+
+// Pre-deployment XML sitemap, URL target, asset path, and robots.txt validation gate
+console.log('[static-build] Validating all generated XML sitemaps, URLs, asset paths, 404.html, and robots.txt...');
 execFileSync('npx', ['--yes', 'tsx', 'scripts/validate-cloudflare-out.ts'], {
   stdio: 'inherit',
   env: {
     ...process.env,
+    SITE_URL,
     CLOUDFLARE_SITE_URL: SITE_URL,
   },
 });
-console.log('[cloudflare-build] Completed static export to out/');
+console.log('[static-build] Completed static export to out/');

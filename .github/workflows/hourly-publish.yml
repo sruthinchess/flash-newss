@@ -16,7 +16,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$SITE_URL" ]; then
-            echo "Set SITE_URL repository secret (e.g. https://flash-newss.vercel.app) to enable GitHub Actions hourly triggers."
+            echo "Set SITE_URL repository secret (e.g. https://flash-newss.github.io) to enable GitHub Actions hourly triggers."
             exit 0
           fi
           AUTH_HEADER=""

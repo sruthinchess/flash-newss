@@ -1,0 +1,8 @@
+{
+  "name": "The Meridian",
+  "description": "Independent international reporting on energy, technology, economics, climate, and science—engineered for speed, editorial depth, and Google Discover compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

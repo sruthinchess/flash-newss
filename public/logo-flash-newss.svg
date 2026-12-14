@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="60" viewBox="0 0 600 60" role="img" aria-label="Flash Newss">
+  <rect width="600" height="60" fill="#FAF9F6" />
+  <!-- Crimson FN Crest -->
+  <rect x="14" y="8" width="44" height="44" rx="10" fill="#C8102E" />
+  <path d="M20.5 19H31.5V23.5H24.6V27.6H29.2V31.9H24.6V41H20.5V19Z" fill="#FFFFFF" />
+  <path d="M37.5 16.5L31 29.4H34.9L30.4 43.8L38.4 28.1H34.4L37.5 16.5Z" fill="#FFFFFF" />
+  <path d="M39.4 19H43.1L47.5 31.4V19H51.2V41H47.5L43.1 28.6V41H39.4V19Z" fill="#FFFFFF" />
+  <!-- Wordmark -->
+  <text x="72" y="39" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="-0.6" fill="#0F172A">Flash Newss</text>
+  <rect x="72" y="45" width="42" height="2.5" rx="1.25" fill="#C8102E" />
+  <text x="122" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#475569">GLOBAL EDITORIAL DESK</text>
+</svg>

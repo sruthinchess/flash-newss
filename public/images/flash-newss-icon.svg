@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Flash Newss">
+  <rect width="48" height="48" rx="11" fill="#C8102E" />
+  <rect x="1.5" y="1.5" width="45" height="45" rx="9.5" fill="none" stroke="#991B1B" stroke-width="1" />
+  <!-- Editorial F -->
+  <path d="M7.5 12H19.5V17H12V21.5H17V26.2H12V36H7.5V12Z" fill="#FFFFFF" />
+  <!-- Flash Bolt Crest -->
+  <path d="M26 9L19 23.2H23.2L18.2 39L27 21.8H22.6L26 9Z" fill="#FFFFFF" />
+  <!-- Editorial N -->
+  <path d="M28 12H32L36.8 25.5V12H40.8V36H36.8L32 22.5V36H28V12Z" fill="#FFFFFF" />
+</svg>

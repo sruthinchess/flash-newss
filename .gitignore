@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+.data/
+.playwright-cli/
+.cf-stash-api/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel
+.aistudio/

@@ -375,7 +375,7 @@ export function ArticleCardShareButton({
   const canonicalUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/article/${slug}`
-      : `https://flash-newss.sandya-designs.workers.dev/article/${slug}`;
+      : `https://flash-newss.pages.dev/article/${slug}`;
   const shareUrls = buildArticleShareUrls(canonicalUrl, title);
 
   useEffect(() => {

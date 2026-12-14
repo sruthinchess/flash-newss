@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:workers": "node scripts/build-workers.mjs",
     "build:github-pages": "node scripts/build-github-pages.mjs",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "test": "npx --yes tsx --test lib/*.test.ts",

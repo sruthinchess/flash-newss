@@ -45,7 +45,7 @@ export function getSiteUrl(): string {
     process.env.SITE_URL ||
     process.env.APP_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
-    'https://flash-newss.sandya-designs.workers.dev';
+    'https://flash-newss.pages.dev';
   return raw.replace(/\/+$/, '');
 }
 

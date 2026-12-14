@@ -48,7 +48,7 @@ export async function submitUrlsToIndexNow(
   try {
     host = new URL(siteUrl).host;
   } catch {
-    host = 'flash-newss.sandya-designs.workers.dev';
+    host = 'flash-newss.pages.dev';
   }
 
   const normalizedUrls = Array.from(

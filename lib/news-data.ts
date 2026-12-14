@@ -58,6 +58,7 @@ import { DEC9_TRENDING_ARTICLES } from './news-data-dec9-trending';
 import { DEC9_LIVE_WAVE2_ARTICLES } from './news-data-dec9-live-wave2';
 import { DEC9_LIVE_WAVE3_ARTICLES } from './news-data-dec9-live-wave3';
 import { DEC10_TRENDING_ARTICLES } from './news-data-dec10-trending';
+import { DEC14_TRENDING_ARTICLES } from './news-data-dec14-trending';
 
 import { CATEGORIES, PUBLICATION } from './site-constants';
 export { CATEGORIES, PUBLICATION };
@@ -1483,6 +1484,7 @@ const BASE_ARTICLES: Article[] = [
 ];
 
 const RAW_ARTICLES: Article[] = [
+  ...DEC14_TRENDING_ARTICLES,
   ...DEC10_TRENDING_ARTICLES,
   ...DEC9_LIVE_WAVE3_ARTICLES,
   ...DEC9_LIVE_WAVE2_ARTICLES,

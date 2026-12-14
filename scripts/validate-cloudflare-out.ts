@@ -6,7 +6,7 @@ const OUT_DIR = path.join(process.cwd(), 'out');
 const SITE_URL = (
   process.env.SITE_URL ||
   process.env.CLOUDFLARE_SITE_URL ||
-  'https://flash-newss.sandya-designs.workers.dev'
+  'https://flash-newss.pages.dev'
 ).replace(/\/+$/, '');
 
 if (!fs.existsSync(path.join(OUT_DIR, '404.html'))) {

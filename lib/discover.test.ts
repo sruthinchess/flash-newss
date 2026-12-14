@@ -588,7 +588,7 @@ test('sitemap sharding (50k URLs / 50MB), XML validator, and unpublished/invalid
   assert.equal(SITEMAP_MAX_URLS, 50_000);
   assert.equal(SITEMAP_MAX_BYTES, 50 * 1024 * 1024);
 
-  const siteUrl = 'https://flash-newss.sandya-designs.workers.dev';
+  const siteUrl = 'https://flash-newss.pages.dev';
   const nowMs = Date.now();
   const sample = ARTICLES.slice(0, 12);
 
@@ -661,7 +661,7 @@ test('sitemap sharding (50k URLs / 50MB), XML validator, and unpublished/invalid
 
   // Verify XML validator rejects unescaped ampersands & empty urlsets by default, while allowEmpty permits 0-entry 48h news sitemaps
   assert.equal(
-    validateSitemapXml('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://flash-newss.sandya-designs.workers.dev/?a=1&b=2</loc></url></urlset>').valid,
+    validateSitemapXml('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://flash-newss.pages.dev/?a=1&b=2</loc></url></urlset>').valid,
     false
   );
   const emptyNewsXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n</urlset>';
